@@ -1,0 +1,5 @@
+# Temporary root dependencies left by an earlier workspace install
+node_modules/
+
+# Generated output
+dist/

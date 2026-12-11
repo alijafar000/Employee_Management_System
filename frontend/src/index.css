@@ -1,0 +1,263 @@
+/* index.css - Complete file with both old and new styles */
+@import "tailwindcss";
+
+.field {
+  width: 100%;
+  border: 1px solid #475569;
+  border-radius: 0.5rem;
+  background: #1e293b;
+  padding: 0.5rem 0.75rem;
+  color: white;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.field:focus {
+  border-color: #34d399;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+th {
+  color: #94a3b8;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.7rem;
+}
+td {
+  border-top: 1px solid #334155;
+  padding: 0.75rem 0.7rem;
+  vertical-align: top;
+}
+small {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+* {
+  color: #fff;
+}
+
+body {
+  background-color: #111;
+}
+
+#tasklist::-webkit-scrollbar {
+  display: none;
+}
+
+#tasks::-webkit-scrollbar {
+  display: none;
+}
+
+/* Popup animations - OLD */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+body {
+  background-color: #111;
+  font-family: "Inter", sans-serif;
+}
+
+#tasklist::-webkit-scrollbar {
+  height: 6px;
+}
+
+#tasklist::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+#tasklist::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 10px;
+}
+
+#tasklist::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+@media (max-width: 768px) {
+  #tasklist::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Popup animations - OLD (duplicate, but kept for compatibility) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  /* -webkit-line-clamp: 2; */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  /* -webkit-line-clamp: 3; */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+body {
+  background-color: #111;
+  font-family: "Inter", sans-serif;
+}
+
+#tasklist::-webkit-scrollbar {
+  height: 8px;
+}
+
+#tasklist::-webkit-scrollbar-track {
+  background: #374151;
+  border-radius: 10px;
+}
+
+#tasklist::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 10px;
+}
+
+#tasklist::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  #tasklist::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Popup animations - OLD (duplicate) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Line clamp utility - OLD */
+.line-clamp-2 {
+  display: -webkit-box;
+  /* -webkit-line-clamp: 2; */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  /* -webkit-line-clamp: 3; */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Text shadow for better readability - OLD */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth transitions - OLD */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Backdrop blur support - OLD */
+@supports (backdrop-filter: blur(10px)) {
+  .backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* ========== NEW STYLES ADDED BELOW ========== */
+
+/* Toast notification positioning - NEW */
+.fixed {
+  position: fixed;
+}
+.top-4 {
+  top: 1rem;
+}
+.right-4 {
+  right: 1rem;
+}
+.z-50 {
+  z-index: 50;
+}
+
+/* Enhanced button transitions - NEW (already covered by existing * transition) */
+/* Additional utility classes if needed - NEW */
+.shadow-lg {
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* Status badge styles - already handled by Tailwind classes */
+/* These are just fallbacks if Tailwind doesn't load */
+.status-badge-approved {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+.status-badge-rejected {
+  background-color: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+}
+.status-badge-pending {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+.status-badge-completed {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+.status-badge-accepted {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+.status-badge-failed {
+  background-color: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+}
