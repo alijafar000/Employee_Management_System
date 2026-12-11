@@ -27,19 +27,29 @@ export default function TasksPage() {
     load().catch(console.error);
   }, []);
   const submit = async (event) => {
-    event.preventDefault();
-    try {
-      const response = await api("/api/admin/tasks", {
-        method: "POST",
-        body: JSON.stringify(form),
-      });
-      setMessage(response.message);
-      setForm(emptyForm);
-      load();
-    } catch (error) {
-      setMessage(error.message);
-    }
-  };
+  event.preventDefault();
+  try {
+    const response = await api("/api/admin/tasks", {
+      method: "POST",
+      body: JSON.stringify(form),
+    });
+
+    // Clear the form first using a fresh object
+    setForm({
+      title: "",
+      description: "",
+      category: "",
+      dueDate: "",
+      employee: "",
+    });
+
+    setMessage(response?.message || "Task assigned successfully!");
+    await load();
+  } catch (error) {
+    console.error("Submit error:", error);
+    setMessage(error?.message || "Failed to assign task");
+  }
+};
   return (
     <div className="space-y-5">
       <Card title="Assign a task">
