@@ -6,7 +6,7 @@ import authRoutes from "./routes/auth.js";
 import employeeRoutes from "./routes/employee.js";
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const allowedOrigins = (process.env.CLIENT_URL || "https://employee-management-system-1-ztnv.onrender.com/login")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
