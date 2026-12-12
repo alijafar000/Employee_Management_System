@@ -41,6 +41,7 @@ export const sendTaskAssignedEmail = async ({ employee, task }) => {
               <p><strong>Description:</strong> ${task.description}</p>
             </div>
             <p>Please sign in to the EmployeeMS portal to accept and update this task.</p>
+            <p><strong>Link:</strong> <a href="https://employee-management-system-1-ztnv.onrender.com">Visit EMS Page</a>
             <br/>
             <p>Best regards,<br/><strong>Admin Jafar</strong><br/>Employee Management System</p>
             <p style="font-size: 12px; color: #888;">This is an automated notification.</p>
