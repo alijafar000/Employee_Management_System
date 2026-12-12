@@ -1,40 +1,62 @@
 // emailService.js
-import { Resend } from "resend";
 
-// Initialize Resend (Ye har baar call pe check karega, par safe hai)
-const getResendClient = () => {
-  if (!process.env.RESEND_API_KEY) return null;
-  return new Resend(process.env.RESEND_API_KEY);
-};
-
-const isEmailConfigured = () => Boolean(process.env.RESEND_API_KEY);
+const isEmailConfigured = () => Boolean(process.env.BREVO_API_KEY);
 
 export const sendTaskAssignedEmail = async ({ employee, task }) => {
   if (!isEmailConfigured()) {
     console.warn(
-      "Resend API key is not configured. Task email notification was skipped.",
+      "Brevo API key is not configured. Task email notification was skipped.",
     );
     return false;
   }
 
   try {
-    const resend = getResendClient();
-
-    const data = await resend.emails.send({
-      from: process.env.EMAIL_FROM || "onboarding@resend.dev",
-      to: employee.email,
-      subject: `New task assigned: ${task.title}`,
-      // Resend me text ya html bhej sakte hain
-      text: `Hello ${employee.name},\n\nA new task has been assigned to you.\n\nTitle: ${task.title}\nCategory: ${task.category || "General"}\nDue date: ${new Date(task.dueDate).toLocaleDateString("en-IN")}\nDescription: ${task.description}\n\nPlease sign in to the EmployeeMS portal to accept and update this task.\n\nBest regards,\nAdmin Jafar\nEmployee Management System\n\nThis is an automated notification.`,
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "EmployeeMS Admin",
+          email: process.env.EMAIL_FROM, // Yahan aapki verified Gmail ID aayegi
+        },
+        to: [
+          {
+            email: employee.email,
+            name: employee.name,
+          },
+        ],
+        subject: `New task assigned: ${task.title}`,
+        htmlContent: `
+          <div style="font-family: sans-serif; color: #333; line-height: 1.6;">
+            <h2>Hello ${employee.name},</h2>
+            <p>A new task has been assigned to you.</p>
+            <div style="background: #f4f4f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
+              <p><strong>Title:</strong> ${task.title}</p>
+              <p><strong>Category:</strong> ${task.category || "General"}</p>
+              <p><strong>Due date:</strong> ${new Date(task.dueDate).toLocaleDateString("en-IN")}</p>
+              <p><strong>Description:</strong> ${task.description}</p>
+            </div>
+            <p>Please sign in to the EmployeeMS portal to accept and update this task.</p>
+            <br/>
+            <p>Best regards,<br/><strong>Admin Jafar</strong><br/>Employee Management System</p>
+            <p style="font-size: 12px; color: #888;">This is an automated notification.</p>
+          </div>
+        `,
+      }),
     });
 
-    // Resend response me error aata hai toh handle karlo
-    if (data.error) {
-      console.error("Task email could not be sent:", data.error.message);
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Brevo Email Error:", data.message || data);
       return false;
     }
 
-    console.log(`Email sent successfully to ${employee.email}. ID: ${data.data?.id}`);
+    console.log(`Email sent successfully to ${employee.email}. Message ID: ${data.messageId}`);
     return true;
   } catch (error) {
     console.error("Task email could not be sent:", error.message);
