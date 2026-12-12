@@ -45,14 +45,13 @@ export const createTask = async (req, res, next) => {
       task,
       emailSent,
       message: emailSent
-        ? "Task assigned and email notification sent."
-        : "Task assigned. Email skipped because Resend API key is not configured.",
+        ? "Task assigned and email notification sent via Brevo."
+        : "Task assigned. Email skipped because Brevo API key is not configured.",
     });
   } catch (error) {
     return next(error);
   }
-};
-export const getMyTasks = async (req, res, next) => {
+};export const getMyTasks = async (req, res, next) => {
   try {
     const tasks = await Task.find({ employee: req.user._id })
       .populate("assignedBy", "name")
