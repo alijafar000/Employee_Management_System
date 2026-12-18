@@ -3,9 +3,7 @@ import { useEffect } from "react";
 export default function Modal({ open, title, onClose, children, size = "md" }) {
   useEffect(() => {
     if (!open) return;
-    const handler = (e) => {
-      if (e.key === "Escape") onClose();
-    };
+    const handler = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", handler);
     document.body.style.overflow = "hidden";
     return () => {
@@ -16,18 +14,12 @@ export default function Modal({ open, title, onClose, children, size = "md" }) {
 
   if (!open) return null;
 
-  const sizes = {
-    sm: "max-w-sm",
-    md: "max-w-lg",
-    lg: "max-w-2xl",
-  };
+  const sizes = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-2xl" };
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 animate-fade-in"
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
     >
       <div
         className={`w-full ${sizes[size]} max-h-[90vh] overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl animate-modal-in`}
@@ -38,7 +30,6 @@ export default function Modal({ open, title, onClose, children, size = "md" }) {
           <button
             onClick={onClose}
             className="text-2xl leading-none text-slate-400 hover:text-rose-400"
-            aria-label="Close"
             type="button"
           >
             ×
