@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { api } from "../../services/api.js";
 import Button from "./Button.jsx";
+import { showPopup } from "./GlobalUI.jsx";
 
 export default function PasswordForm({ onSuccess }) {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async (event) => {
     event.preventDefault();
     setSubmitting(true);
-    setMessage("");
     try {
       await api("/api/auth/password", {
         method: "PUT",
@@ -21,7 +20,7 @@ export default function PasswordForm({ onSuccess }) {
       setNewPassword("");
       onSuccess?.();
     } catch (error) {
-      setMessage(error.message);
+      showPopup(error.message, "error");
     } finally {
       setSubmitting(false);
     }
@@ -46,7 +45,6 @@ export default function PasswordForm({ onSuccess }) {
         onChange={(e) => setNewPassword(e.target.value)}
         required
       />
-      {message && <p className="text-sm text-rose-400">{message}</p>}
       <Button className="w-full" disabled={submitting}>
         {submitting ? "Updating..." : "Update password"}
       </Button>
