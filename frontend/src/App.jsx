@@ -1,6 +1,9 @@
+import { Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth.js";
 import DashboardLayout from "./components/layout/DashboardLayout.jsx";
+import { GlobalSpinner, GlobalToast } from "./components/common/GlobalUI.jsx";
+
 import LoginPage from "./pages/LoginPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import AdminDashboardPage from "./pages/admin/AdminDashboardPage.jsx";
@@ -33,19 +36,13 @@ const employeeLinks = [
 
 function ProtectedRoute({ role, children }) {
   const { user, isLoading } = useAuth();
-  if (isLoading)
-    return (
-      <main className="grid min-h-screen place-items-center bg-slate-950 text-slate-300">
-        Loading...
-      </main>
-    );
+  if (isLoading) return <GlobalSpinner />;
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== role)
-    return (
-      <Navigate to={user.role === "admin" ? "/admin" : "/employee"} replace />
-    );
+    return <Navigate to={user.role === "admin" ? "/admin" : "/employee"} replace />;
   return children;
 }
+
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
   if (isLoading) return null;
@@ -59,39 +56,45 @@ function HomeRedirect() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute role="admin">
-            <DashboardLayout links={adminLinks} />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<AdminDashboardPage />} />
-        <Route path="employees" element={<EmployeesPage />} />
-        <Route path="departments" element={<DepartmentsPage />} />
-        <Route path="leaves" element={<LeavesPage />} />
-        <Route path="attendance" element={<AttendancePage />} />
-        <Route path="tasks" element={<TasksPage />} />
-        <Route path="settings" element={<SettingsPage />} />
-      </Route>
-      <Route
-        path="/employee"
-        element={
-          <ProtectedRoute role="employee">
-            <DashboardLayout links={employeeLinks} />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<ProfilePage />} />
-        <Route path="tasks" element={<MyTasksPage />} />
-        <Route path="leaves" element={<LeavePage />} />
-        <Route path="salary" element={<SalaryPage />} />
-        <Route path="settings" element={<SettingsPage />} />
-      </Route>
-      <Route path="*" element={<HomeRedirect />} />
-    </Routes>
+    <>
+      <GlobalSpinner />
+      <GlobalToast />
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute role="admin">
+                <DashboardLayout links={adminLinks} />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="employees" element={<EmployeesPage />} />
+            <Route path="departments" element={<DepartmentsPage />} />
+            <Route path="leaves" element={<LeavesPage />} />
+            <Route path="attendance" element={<AttendancePage />} />
+            <Route path="tasks" element={<TasksPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
+          <Route
+            path="/employee"
+            element={
+              <ProtectedRoute role="employee">
+                <DashboardLayout links={employeeLinks} />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<ProfilePage />} />
+            <Route path="tasks" element={<MyTasksPage />} />
+            <Route path="leaves" element={<LeavePage />} />
+            <Route path="salary" element={<SalaryPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
+          <Route path="*" element={<HomeRedirect />} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }
