@@ -10,19 +10,24 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
   if (user)
-    return (
-      <Navigate to={user.role === "admin" ? "/admin" : "/employee"} replace />
-    );
+    return <Navigate to={user.role === "admin" ? "/admin" : "/employee"} replace />;
+
   const submit = async (event) => {
     event.preventDefault();
+    setSubmitting(true);
+    setError("");
     try {
       const loggedInUser = await login({ email, password, role });
       navigate(loggedInUser.role === "admin" ? "/admin" : "/employee");
     } catch (requestError) {
       setError(requestError.message);
+      setSubmitting(false);
     }
   };
+
   return (
     <main className="grid min-h-screen place-items-center bg-slate-950 p-4">
       <form
@@ -39,7 +44,7 @@ export default function LoginPage() {
             onClick={() => setRole("admin")}
             className={
               role === "admin"
-                ? "rounded bg-emerald-400 py-2 text-slate-950"
+                ? "rounded bg-emerald-400 py-2 font-semibold text-slate-950"
                 : "py-2"
             }
           >
@@ -54,7 +59,7 @@ export default function LoginPage() {
             }}
             className={
               role === "employee"
-                ? "rounded bg-emerald-400 py-2 text-slate-950"
+                ? "rounded bg-emerald-400 py-2 font-semibold text-slate-950"
                 : "py-2"
             }
           >
@@ -66,7 +71,7 @@ export default function LoginPage() {
             className="field"
             type="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
             required
           />
@@ -74,12 +79,14 @@ export default function LoginPage() {
             className="field"
             type="password"
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
             required
           />
           {error && <p className="text-sm text-rose-400">{error}</p>}
-          <Button className="w-full">Sign in</Button>
+          <Button className="w-full" disabled={submitting}>
+            {submitting ? "Signing in..." : "Sign in"}
+          </Button>
         </div>
       </form>
     </main>
