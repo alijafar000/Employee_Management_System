@@ -7,8 +7,8 @@ export default function LoginPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const [role, setRole] = useState("admin");
-  const [email, setEmail] = useState("admin@ems.com");
-  const [password, setPassword] = useState("Admin@123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   if (user)
     return (
