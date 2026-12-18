@@ -2,16 +2,15 @@ import { useState } from "react";
 import Button from "../components/common/Button.jsx";
 import Card from "../components/common/Card.jsx";
 import Modal from "../components/common/Modal.jsx";
-import Toast from "../components/common/Toast.jsx";
 import PasswordForm from "../components/common/PasswordForm.jsx";
+import { showPopup } from "../components/common/GlobalUI.jsx";
 
 export default function SettingsPage() {
   const [open, setOpen] = useState(false);
-  const [toast, setToast] = useState("");
 
   const handleSuccess = () => {
     setOpen(false);
-    setToast("Password updated successfully.");
+    showPopup("Password updated successfully.", "success");
   };
 
   return (
@@ -26,8 +25,6 @@ export default function SettingsPage() {
       <Modal open={open} title="Change password" onClose={() => setOpen(false)}>
         <PasswordForm onSuccess={handleSuccess} />
       </Modal>
-
-      <Toast message={toast} type="success" onClose={() => setToast("")} />
     </>
   );
 }
